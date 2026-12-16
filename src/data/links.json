@@ -3,114 +3,152 @@
     "id": "1",
     "title": "Alice",
     "url": "https://dennisbottari.it/alice/",
-    "icon": "Rabbit"
+    "icon": "Rabbit",
+    "category": "Portfolio",
+    "description": "Portfolio di Alice Mele, graphic designer specializzata in stampa, editoria, poster design e comunicazione visiva."
   },
   {
     "id": "2",
     "title": "Assisi",
     "url": "https://dennisbottari.it/assisi/",
-    "icon": "Church"
+    "icon": "Church",
+    "category": "Community",
+    "description": "Sito del pellegrinaggio ad Assisi 2026 per adolescenti e giovani: programma, informazioni e iscrizioni."
   },
   {
     "id": "3",
     "title": "Portfolio",
     "url": "https://dennisbottari.it/",
-    "icon": "User"
+    "icon": "User",
+    "category": "Portfolio",
+    "description": "Il mio portfolio multidisciplinare: design, arte, musica, fotografia e sviluppo web."
   },
   {
     "id": "4",
     "title": "Content Hero",
     "url": "https://dennisbottari.it/content_hero/",
-    "icon": "Shield"
+    "icon": "Shield",
+    "category": "Produttività",
+    "description": "Gestione dei task gamificata con XP, livelli, badge, sfide a tempo, premi e classifiche in tempo reale."
   },
   {
     "id": "5",
     "title": "Defuser",
     "url": "https://dennisbottari.it/defuser/",
-    "icon": "Bomb"
+    "icon": "Bomb",
+    "category": "Giochi",
+    "description": "Assistente per l'esperto di Keep Talking and Nobody Explodes: risolve i moduli seguendo il manuale in italiano."
   },
   {
     "id": "6",
     "title": "D&D",
     "url": "https://dennisbottari.it/dnd/",
-    "icon": "Dices"
+    "icon": "Dices",
+    "category": "Giochi",
+    "description": "Forge of Heroes: crea, gestisci e porta in sessione i personaggi di Dungeons & Dragons con le regole 2024."
   },
   {
     "id": "7",
     "title": "Grest Oppeano",
     "url": "https://dennisbottari.it/grest_oppeano/",
-    "icon": "Sun"
+    "icon": "Sun",
+    "category": "Community",
+    "description": "Web app del centro estivo parrocchiale: iscrizioni, gite, programma settimanale, annunci e registro presenze."
   },
   {
     "id": "8",
     "title": "HUB",
     "url": "https://dennisbottari.it/HUB/",
-    "icon": "LayoutGrid"
+    "icon": "LayoutGrid",
+    "category": "Strumenti",
+    "description": "Questa pagina: il punto di accesso rapido a tutte le mie app e i miei siti."
   },
   {
     "id": "9",
     "title": "LinkShelf",
     "url": "https://dennisbottari.it/linkshelf/",
-    "icon": "Bookmark"
+    "icon": "Bookmark",
+    "category": "Strumenti",
+    "description": "Salva e organizza i link in raccolte, con anteprime automatiche per YouTube e altri siti."
   },
   {
     "id": "10",
     "title": "NerdShelf",
     "url": "https://dennisbottari.it/NerdShelf/",
-    "icon": "Library"
+    "icon": "Library",
+    "category": "Strumenti",
+    "description": "Libreria personale per libri, manga e manuali di gioco di ruolo, con un'estetica dark da vero nerd."
   },
   {
     "id": "11",
     "title": "Old Portfolio",
     "url": "https://dennisbottari.it/old_portfolio/",
-    "icon": "Archive"
+    "icon": "Archive",
+    "category": "Portfolio",
+    "description": "La versione precedente del mio portfolio, conservata come archivio dei primi progetti."
   },
   {
     "id": "12",
     "title": "Olioso",
     "url": "https://dennisbottari.it/Olioso_di_montresora/",
-    "icon": "Droplets"
+    "icon": "Droplets",
+    "category": "Lavoro",
+    "description": "Sito di Olioso di Montresora."
   },
   {
     "id": "13",
     "title": "Oppeado",
     "url": "https://dennisbottari.it/Oppeado/",
-    "icon": "Map"
+    "icon": "Map",
+    "category": "Community",
+    "description": "Sito del gruppo giovani Oppeado."
   },
   {
     "id": "14",
     "title": "Party Organizer",
     "url": "https://dennisbottari.it/partyOrganizer/",
-    "icon": "PartyPopper"
+    "icon": "PartyPopper",
+    "category": "Produttività",
+    "description": "La dispensa condivisa della festa: chi porta cosa, cosa sta finendo, quanto si è speso e come pareggiare i conti."
   },
   {
     "id": "15",
     "title": "PrimaClean",
     "url": "https://dennisbottari.it/primaclean/",
-    "icon": "Sparkles"
+    "icon": "Sparkles",
+    "category": "Lavoro",
+    "description": "Gestione dei turni del personale di una catena di lavanderie: planner settimanale, ferie e scambi turno."
   },
   {
     "id": "16",
     "title": "Revolution Minds",
     "url": "https://dennisbottari.it/revolutionminds/",
-    "icon": "Brain"
+    "icon": "Brain",
+    "category": "Community",
+    "description": "La mappa dei negozi second hand di Verona e provincia, per una moda più sostenibile e consapevole."
   },
   {
     "id": "17",
     "title": "SCP",
     "url": "https://dennisbottari.it/scp/",
-    "icon": "ShieldAlert"
+    "icon": "ShieldAlert",
+    "category": "Giochi",
+    "description": "Archivio moderno e consultabile della SCP Foundation: dossier, classi d'oggetto, serie e preferiti."
   },
   {
     "id": "18",
     "title": "Sonic Visual",
     "url": "https://dennisbottari.it/SonicVisual_Studio/",
-    "icon": "AudioWaveform"
+    "icon": "AudioWaveform",
+    "category": "Creatività",
+    "description": "Editor di visualizer musicali audio-reattivi nel browser, con testi animati, effetti sul beat ed export video fino a 4K."
   },
   {
     "id": "19",
     "title": "Wishlists",
     "url": "https://dennisbottari.it/wishlists/",
-    "icon": "Gift"
+    "icon": "Gift",
+    "category": "Strumenti",
+    "description": "Wishlist condivise in tempo reale per scambiarsi idee regalo e prenotare i regali senza spoiler."
   }
 ]
