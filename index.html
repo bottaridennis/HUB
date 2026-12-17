@@ -2,74 +2,353 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Progetti · Dennis Bottari</title>
+<meta name="description" content="Tutti i progetti e le app di Dennis Bottari, aggiornati in automatico da GitHub.">
+<meta name="theme-color" content="#09090c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HUB">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23a78bfa'/><stop offset='1' stop-color='%2322d3ee'/></linearGradient></defs><rect width='64' height='64' rx='16' fill='url(%23g)'/><g fill='none' stroke='white' stroke-width='4'><rect x='16' y='16' width='13' height='13' rx='3'/><rect x='35' y='16' width='13' height='13' rx='3'/><rect x='16' y='35' width='13' height='13' rx='3'/><rect x='35' y='35' width='13' height='13' rx='3'/></g></svg>">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect width='180' height='180' rx='40' fill='%230a0a0a'/><rect x='45' y='45' width='40' height='40' rx='8' fill='none' stroke='%2300f2ff' stroke-width='6'/><rect x='95' y='45' width='40' height='40' rx='8' fill='none' stroke='%2300f2ff' stroke-width='6'/><rect x='45' y='95' width='40' height='40' rx='8' fill='none' stroke='%2300f2ff' stroke-width='6'/><rect x='95' y='95' width='40' height='40' rx='8' fill='none' stroke='%2300f2ff' stroke-width='6'/></svg>">
 <style>
   :root {
-    --bg: #f6f6f4; --card: #ffffff; --text: #1b1b1b; --muted: #6b6b6b;
-    --border: #e3e3df; --accent: #2457d6; --ok: #1a8f4c; --ok-bg: #e3f5ea;
-    --off: #8a8a8a; --off-bg: #efefec; --warn: #a86a00; --warn-bg: #fdf1dc;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #121212; --card: #1c1c1c; --text: #ececec; --muted: #9a9a9a;
-      --border: #2c2c2c; --accent: #7aa2ff; --ok: #5fd08f; --ok-bg: #173323;
-      --off: #8a8a8a; --off-bg: #262626; --warn: #f0b44c; --warn-bg: #352a14;
-    }
+    --bg: #09090c;
+    --panel: #0f0f14;
+    --card: rgba(255,255,255,.035);
+    --card-hover: rgba(255,255,255,.06);
+    --border: rgba(255,255,255,.08);
+    --border-strong: rgba(255,255,255,.16);
+    --text: #f4f4f6;
+    --muted: rgba(244,244,246,.62);
+    --faint: rgba(244,244,246,.38);
+    --ok: #4ade80;
+    --warn: #fbbf24;
+    --off: #9ca3af;
+    --radius: 18px;
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
   * { box-sizing: border-box; }
+  html { color-scheme: dark; -webkit-text-size-adjust: 100%; }
   body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    margin: 0; min-height: 100dvh; background: var(--bg); color: var(--text);
+    font: 16px/1.5 var(--font); -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
   }
-  header, main { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
-  header { padding-top: 48px; padding-bottom: 24px; }
-  h1 { margin: 0 0 4px; font-size: 2rem; letter-spacing: -0.02em; }
-  #summary { margin: 0 0 20px; color: var(--muted); }
-  .controls { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
-  .controls input[type=search] {
-    flex: 1 1 240px; padding: 10px 12px; font: inherit; color: var(--text);
-    background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+  body.locked { overflow: hidden; }
+  button, input { font: inherit; color: inherit; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid #a78bfa; outline-offset: 2px; }
+
+  /* ===== Ambient background ===== */
+  .bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  .bg span { position: absolute; border-radius: 50%; filter: blur(110px); }
+  .bg span:nth-child(1) { width: 38rem; height: 38rem; left: -12rem; top: -14rem; background: #7c3aed; opacity: .28; }
+  .bg span:nth-child(2) { width: 32rem; height: 32rem; right: -12rem; top: 30%; background: #0891b2; opacity: .22; }
+  .bg span:nth-child(3) { width: 30rem; height: 30rem; left: 30%; bottom: -14rem; background: #db2777; opacity: .14; }
+  .bg::after {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-mask-image: radial-gradient(ellipse at top, #000 25%, transparent 70%);
+            mask-image: radial-gradient(ellipse at top, #000 25%, transparent 70%);
   }
-  .controls label { color: var(--muted); font-size: .95rem; cursor: pointer; user-select: none; }
-  main {
-    display: grid; gap: 16px; padding-bottom: 64px;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+
+  .wrap {
+    max-width: 1200px; margin: 0 auto;
+    padding: max(24px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 64px max(16px, env(safe-area-inset-left));
   }
+  @media (min-width: 768px) { .wrap { padding-top: 56px; padding-left: 28px; padding-right: 28px; } }
+
+  /* ===== Header ===== */
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .logo {
+    width: 46px; height: 46px; border-radius: 14px; flex-shrink: 0; display: grid; place-items: center;
+    background: linear-gradient(135deg, #a78bfa, #22d3ee);
+    box-shadow: 0 10px 30px -8px rgba(139,92,246,.7), inset 0 0 0 1px rgba(255,255,255,.25);
+  }
+  h1 {
+    margin: 0; font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.1; letter-spacing: -.03em;
+    background: linear-gradient(90deg, #fff, rgba(255,255,255,.6)); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  #summary { margin: 2px 0 0; color: var(--muted); font-size: .9rem; min-height: 1.35em; }
+  #summary b { color: var(--text); font-weight: 600; }
+
+  .search { position: relative; margin-top: 24px; }
+  .search svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--faint); pointer-events: none; }
+  .search input {
+    width: 100%; height: 52px; padding: 0 48px 0 46px; border-radius: 16px;
+    background: rgba(255,255,255,.04); border: 1px solid var(--border);
+    outline: none; font-size: 16px; transition: border-color .2s, background .2s, box-shadow .2s;
+    -webkit-appearance: none; appearance: none;
+  }
+  .search input::placeholder { color: var(--faint); }
+  .search input:focus { border-color: var(--border-strong); background: rgba(255,255,255,.06); box-shadow: 0 0 0 4px rgba(255,255,255,.05); }
+  .search input::-webkit-search-cancel-button { display: none; }
+  .search kbd { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); }
+  kbd {
+    display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 6px;
+    border-radius: 6px; border: 1px solid var(--border-strong); background: rgba(255,255,255,.05);
+    font: 11px var(--mono); color: var(--faint);
+  }
+  @media (hover: none) { .search kbd { display: none; } }
+
+  .chips {
+    display: flex; gap: 8px; margin: 14px -16px 0; padding: 0 16px 4px; overflow-x: auto; scrollbar-width: none;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  @media (min-width: 768px) { .chips { margin: 16px 0 0; padding: 0; flex-wrap: wrap; } }
+  .chip {
+    flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px;
+    border-radius: 999px; border: 1px solid var(--border); background: rgba(255,255,255,.03);
+    color: var(--muted); font-size: .9rem; font-weight: 500; cursor: pointer; transition: all .2s;
+  }
+  .chip:hover { color: var(--text); border-color: var(--border-strong); }
+  .chip[aria-pressed="true"] { background: #fff; color: #000; border-color: #fff; }
+  .chip .n { font-size: .78rem; opacity: .55; }
+  .chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+
+  /* ===== Grid & cards ===== */
+  #grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 24px; }
+  @media (min-width: 640px) { #grid { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
+  @media (min-width: 1024px) { #grid { grid-template-columns: repeat(3, 1fr); } }
+
   .card {
-    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-    padding: 18px; display: flex; flex-direction: column; gap: 10px;
+    --c1: hsl(var(--h) 85% 65%); --c2: hsl(calc(var(--h) + 40) 80% 45%);
+    position: relative; display: flex; flex-direction: column; border-radius: var(--radius);
+    background: var(--card); border: 1px solid var(--border);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    transition: transform .25s ease, border-color .25s, background .25s, box-shadow .25s;
+    animation: rise .45s both; animation-delay: calc(var(--i, 0) * 30ms);
   }
-  .top { display: flex; justify-content: space-between; align-items: start; gap: 10px; }
-  .name { font-weight: 600; font-size: 1.05rem; word-break: break-word; }
-  .desc { color: var(--muted); font-size: .93rem; margin: 0; flex: 1; }
-  .meta { color: var(--muted); font-size: .82rem; display: flex; flex-wrap: wrap; gap: 4px 12px; }
-  .links { display: flex; gap: 14px; font-size: .93rem; }
-  .links a { color: var(--accent); text-decoration: none; }
-  .links a:hover { text-decoration: underline; }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+  @media (hover: hover) {
+    .card:hover {
+      transform: translateY(-2px); background: var(--card-hover);
+      border-color: hsl(var(--h) 80% 70% / .4);
+      box-shadow: 0 16px 40px -16px hsl(var(--h) 85% 55% / .55);
+    }
+  }
+  .card .body { display: flex; gap: 14px; padding: 18px 18px 14px; flex: 1; text-decoration: none; border-radius: var(--radius) var(--radius) 0 0; }
+  .card a.body { cursor: pointer; }
+  .icon {
+    position: relative; width: 50px; height: 50px; flex-shrink: 0; border-radius: 14px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--c1), var(--c2));
+    box-shadow: 0 8px 24px -8px hsl(var(--h) 85% 55% / .7), inset 0 0 0 1px rgba(255,255,255,.22);
+    font-weight: 700; font-size: 1.15rem; letter-spacing: -.02em; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.25);
+  }
+  .card.off .icon { filter: saturate(.25) brightness(.8); }
+  .info { min-width: 0; flex: 1; }
+  .title-row { display: flex; align-items: center; gap: 8px; }
+  .name { font-weight: 650; font-size: 1.02rem; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .slug { font: 11.5px var(--mono); color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+  .desc {
+    margin: 8px 0 0; color: var(--muted); font-size: .9rem; line-height: 1.45;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .desc em { color: var(--faint); }
+
   .badge {
-    flex-shrink: 0; font-size: .75rem; font-weight: 600; padding: 3px 9px;
-    border-radius: 999px; white-space: nowrap;
+    flex-shrink: 0; margin-left: auto; display: inline-flex; align-items: center; gap: 6px;
+    font-size: .72rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+    background: rgba(255,255,255,.06); color: var(--off);
   }
-  .badge.checking { color: var(--off); background: var(--off-bg); }
-  .badge.live { color: var(--ok); background: var(--ok-bg); }
-  .badge.off { color: var(--off); background: var(--off-bg); }
-  .badge.broken { color: var(--warn); background: var(--warn-bg); }
-  .tag { font-size: .72rem; border: 1px solid var(--border); border-radius: 4px; padding: 0 5px; }
-  .error { grid-column: 1 / -1; color: var(--warn); }
+  .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .badge.live { color: var(--ok); background: rgba(74,222,128,.1); }
+  .badge.live::before { box-shadow: 0 0 8px currentColor; }
+  .badge.broken { color: var(--warn); background: rgba(251,191,36,.1); }
+  .badge.checking::before { animation: pulse 1s infinite alternate; }
+  @keyframes pulse { to { opacity: .2; } }
+
+  .foot {
+    display: flex; align-items: center; gap: 6px; padding: 8px 10px 8px 18px;
+    border-top: 1px solid rgba(255,255,255,.06);
+  }
+  .meta { display: flex; flex-wrap: wrap; gap: 4px 10px; color: var(--faint); font-size: .76rem; min-width: 0; flex: 1; }
+  .meta .lang::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--c1); margin-right: 5px; vertical-align: 1px; }
+  .tag { border: 1px solid var(--border); border-radius: 5px; padding: 0 5px; }
+  .actions { display: flex; gap: 2px; flex-shrink: 0; }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 10px; border-radius: 10px;
+    background: none; border: 0; color: var(--muted); font-size: .8rem; font-weight: 500; cursor: pointer; text-decoration: none;
+    transition: background .2s, color .2s;
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,.07); color: var(--text); }
+
+  .skeleton { height: 158px; border-radius: var(--radius); border: 1px solid var(--border);
+    background: linear-gradient(100deg, rgba(255,255,255,.025) 30%, rgba(255,255,255,.06) 50%, rgba(255,255,255,.025) 70%) 0 0 / 300% 100%;
+    animation: shimmer 1.4s infinite linear; }
+  @keyframes shimmer { to { background-position: -150% 0; } }
+
+  .empty { grid-column: 1 / -1; text-align: center; padding: 56px 16px; color: var(--muted); }
+  .empty button { margin-top: 10px; background: none; border: 0; color: var(--faint); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .error { grid-column: 1 / -1; padding: 16px 18px; border-radius: 14px; color: var(--warn); background: rgba(251,191,36,.08); border: 1px solid rgba(251,191,36,.25); }
+
+  /* ===== Preview sheet ===== */
+  .sheet { position: fixed; inset: 0; z-index: 50; display: none; }
+  .sheet.open { display: block; }
+  .scrim { position: absolute; inset: 0; background: rgba(0,0,0,.7); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); animation: fade .25s both; }
+  @keyframes fade { from { opacity: 0; } }
+  .panel {
+    outline: none;
+    --c1: hsl(var(--h) 85% 65%); --c2: hsl(calc(var(--h) + 40) 80% 45%);
+    position: absolute; left: 0; right: 0; bottom: 0; height: 94dvh; display: flex; flex-direction: column;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 24px 24px 0 0; overflow: hidden;
+    box-shadow: 0 -20px 60px rgba(0,0,0,.6); animation: up .35s cubic-bezier(.2,.9,.3,1) both;
+    transition: transform .25s;
+  }
+  @keyframes up { from { transform: translateY(100%); } }
+  .handle { display: flex; justify-content: center; padding: 10px 0 4px; touch-action: none; cursor: grab; }
+  .handle span { width: 40px; height: 5px; border-radius: 99px; background: rgba(255,255,255,.2); }
+  .side { padding: 4px 16px 12px; display: flex; flex-direction: column; gap: 14px; flex-shrink: 0; }
+  .side-head { display: flex; align-items: flex-start; gap: 14px; }
+  .side-head .icon { width: 56px; height: 56px; border-radius: 16px; font-size: 1.3rem; }
+  .side-head .info .name { font-size: 1.3rem; }
+  .close {
+    width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; border: 0; cursor: pointer;
+    background: rgba(255,255,255,.07); color: var(--muted); display: grid; place-items: center;
+  }
+  .close:hover { background: rgba(255,255,255,.12); color: var(--text); }
+  .side .desc { -webkit-line-clamp: 3; margin: 0; font-size: .93rem; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .seg { display: inline-flex; padding: 4px; border-radius: 12px; background: rgba(255,255,255,.05); border: 1px solid var(--border); }
+  .seg button {
+    display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 9px; border: 0;
+    background: none; color: var(--muted); font-size: .8rem; font-weight: 500; cursor: pointer;
+  }
+  .seg button[aria-pressed="true"] { background: #fff; color: #000; }
+  .stage {
+    position: relative; flex: 1; min-height: 0; padding: 12px; display: flex; justify-content: center; align-items: flex-start;
+    background: radial-gradient(ellipse at top, hsl(var(--h) 70% 40% / .25), transparent 70%);
+  }
+  .frame {
+    position: relative; overflow: hidden; background: #111; box-shadow: 0 20px 60px -10px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.14);
+  }
+  .frame.mobile { border-radius: 28px; }
+  .frame.desktop { border-radius: 12px; }
+  .chrome { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; background: rgba(255,255,255,.05); border-bottom: 1px solid var(--border); }
+  .chrome i { width: 10px; height: 10px; border-radius: 50%; }
+  .chrome i:nth-child(1) { background: #ff5f57; } .chrome i:nth-child(2) { background: #febc2e; } .chrome i:nth-child(3) { background: #28c840; }
+  .chrome span { margin-left: 6px; font: 10.5px var(--mono); color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .frame iframe { display: block; border: 0; background: #fff; transform-origin: 0 0; }
+  .loading {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    padding: 24px; text-align: center; background: #111; color: var(--muted); font-size: .9rem; transition: opacity .3s;
+  }
+  .loading.hidden { opacity: 0; pointer-events: none; }
+  .spinner { width: 26px; height: 26px; border-radius: 50%; border: 3px solid rgba(255,255,255,.12); border-top-color: var(--c1); animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading small { color: var(--faint); max-width: 240px; }
+  .loading button { padding: 8px 12px; border-radius: 9px; border: 0; background: rgba(255,255,255,.09); cursor: pointer; font-size: .8rem; }
+
+  .bar { display: flex; gap: 8px; padding: 12px 12px max(12px, env(safe-area-inset-bottom)); border-top: 1px solid var(--border); background: var(--panel); flex-shrink: 0; }
+  .btn-nav {
+    width: 50px; min-height: 50px; border-radius: 14px; border: 1px solid var(--border); background: rgba(255,255,255,.05);
+    color: var(--muted); display: inline-flex; align-items: center; justify-content: center; gap: 4px; cursor: pointer; font-size: .9rem;
+  }
+  .btn-nav:hover { background: rgba(255,255,255,.1); color: var(--text); }
+  .btn-open {
+    flex: 1; min-height: 50px; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    background: linear-gradient(90deg, var(--c1), var(--c2)); color: #fff; font-weight: 650; text-decoration: none;
+    box-shadow: 0 10px 30px -10px hsl(var(--h) 85% 55% / .8); transition: transform .1s;
+  }
+  .btn-open:active { transform: scale(.98); }
+  .side .desk-actions { display: none; }
+  .hint { text-align: center; color: var(--faint); font-size: .72rem; margin: 0; }
+
+  @media (min-width: 900px) {
+    .panel { inset: 24px; height: auto; flex-direction: row; border-radius: 24px; animation-name: pop; }
+    @keyframes pop { from { opacity: 0; transform: translateY(24px) scale(.98); } }
+    .handle, .bar { display: none; }
+    .side { width: 360px; padding: 28px; gap: 22px; border-right: 1px solid var(--border); }
+    .side .desc { -webkit-line-clamp: unset; font-size: .98rem; }
+    .side .desk-actions { display: flex; flex-direction: column; gap: 10px; margin-top: auto; }
+    .side .desk-actions .nav { display: flex; gap: 8px; }
+    .side .desk-actions .btn-nav { flex: 1; width: auto; }
+    .stage { padding: 24px; }
+  }
+  @media (min-width: 1280px) { .panel { inset: 40px; } .side { width: 390px; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 </style>
 </head>
 <body>
-<header>
-  <h1>Progetti</h1>
-  <p id="summary">Caricamento repository…</p>
-  <div class="controls">
-    <input id="q" type="search" placeholder="Cerca per nome o descrizione…" aria-label="Cerca">
-    <label><input type="checkbox" id="onlyLive"> Solo quelli online</label>
-    <label><input type="checkbox" id="showForks"> Mostra fork</label>
+<div class="bg" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </div>
+      <div>
+        <h1>Progetti</h1>
+        <p id="summary">Caricamento repository…</p>
+      </div>
+    </div>
+
+    <label class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Cerca per nome o descrizione…" aria-label="Cerca" autocomplete="off">
+      <kbd>/</kbd>
+    </label>
+
+    <nav class="chips" aria-label="Filtri">
+      <button class="chip" type="button" data-filter="all" aria-pressed="false">Tutti <span class="n" id="n-all"></span></button>
+      <button class="chip" type="button" data-filter="live" aria-pressed="true"><span class="dot"></span>Online <span class="n" id="n-live"></span></button>
+      <button class="chip" type="button" data-filter="code" aria-pressed="false">Solo codice <span class="n" id="n-code"></span></button>
+      <button class="chip" type="button" id="showForks" aria-pressed="false">Mostra fork</button>
+    </nav>
+  </header>
+
+  <main id="grid" aria-live="polite"></main>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="pv-name">
+  <div class="scrim" data-close></div>
+  <div class="panel" id="panel" tabindex="-1">
+    <div class="handle" id="handle"><span></span></div>
+    <aside class="side">
+      <div class="side-head">
+        <div class="icon" id="pv-icon"></div>
+        <div class="info">
+          <div class="name" id="pv-name"></div>
+          <div class="slug" id="pv-url"></div>
+        </div>
+        <button class="close" type="button" data-close aria-label="Chiudi anteprima">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p class="desc" id="pv-desc"></p>
+      <div class="row">
+        <div class="seg" role="group" aria-label="Formato anteprima">
+          <button type="button" data-device="mobile" aria-pressed="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>Mobile</button>
+          <button type="button" data-device="desktop" aria-pressed="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Desktop</button>
+        </div>
+        <a class="btn-ghost" id="pv-github" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      <div class="desk-actions">
+        <a class="btn-open" id="pv-open-d"></a>
+        <div class="nav">
+          <button class="btn-nav" type="button" data-prev>‹ Precedente</button>
+          <button class="btn-nav" type="button" data-next>Successivo ›</button>
+        </div>
+        <p class="hint"><kbd>←</kbd> <kbd>→</kbd> per scorrere · <kbd>Esc</kbd> per chiudere</p>
+      </div>
+    </aside>
+    <div class="stage" id="stage"></div>
+    <div class="bar">
+      <button class="btn-nav" type="button" data-prev aria-label="Precedente">‹</button>
+      <a class="btn-open" id="pv-open-m"></a>
+      <button class="btn-nav" type="button" data-next aria-label="Successivo">›</button>
+    </div>
   </div>
-</header>
-<main id="grid"></main>
+</div>
 
 <script>
 // ===== Configurazione =====
@@ -77,43 +356,128 @@ const GITHUB_USER = "bottaridennis";          // ← il tuo username GitHub
 const SITE_URL    = "https://dennisbottari.it";
 // Repo da non mostrare (il repo del sito stesso, ecc.)
 const EXCLUDE = [`${GITHUB_USER}.github.io`, "dennisbottari.it"].map(s => s.toLowerCase());
+
+// Nomi più leggibili per i repo (facoltativo). Chiave = nome del repo, in minuscolo.
+const NAMES = {
+  "alice": "Alice Mele", "assisi": "Assisi 2026", "content_hero": "Content Hero", "dnd": "Forge of Heroes",
+  "grest_oppeano": "Grest Oppeano", "hub": "HUB", "linkshelf": "LinkShelf", "nerdshelf": "NerdShelf",
+  "old_portfolio": "Old Portfolio", "olioso_di_montresora": "Olioso di Montresora", "partyorganizer": "Party Pantry",
+  "primaclean": "Prima Clean", "prima_landing": "Prima Clean · Landing", "revolutionminds": "Revolution Minds",
+  "scp": "SCP Archive", "sonicvisual_studio": "SonicVisual Studio", "wishlists": "Wishlist",
+  "stampella-releases": "Pistakio", "secretsanta": "Babbo Natale Segreto", "gessynth-": "Gesture Synth",
+  "dede_os": "DennisOS", "miachiesa": "Mia Chiesa", "cifrarium": "Cifrarium", "backrooms": "Backrooms Archive",
+  "officemanager": "Office Manager", "famtree": "Famtree", "artwall-3d-studio": "ArtWall 3D Studio",
+  "defuser": "Defuser", "portfolio": "Portfolio", "projectworkrevolutionminds": "Revolution Minds (Project Work)",
+  "rpg_game": "RPG Game", "platformergame": "Platformer Game", "my_first_game": "Space Rocks",
+  "asteroids_gamemaker_studio_2": "Space Shooter", "encoder_decoder_aes": "Encoder/Decoder AES",
+  "parking-sensor-arduino": "Sensore di parcheggio", "godotscripts": "Godot Scripts", "knightrun": "Knight Run",
+};
+
+// Descrizioni usate quando il repo su GitHub non ne ha una.
+// Se aggiungi la descrizione direttamente su GitHub, quella ha la precedenza.
+const DESCRIPTIONS = {
+  "alice": "Portfolio di Alice Mele, graphic designer specializzata in stampa, editoria, poster design e comunicazione visiva.",
+  "assisi": "Sito del pellegrinaggio ad Assisi 2026 per adolescenti e giovani: programma, informazioni e iscrizioni.",
+  "portfolio": "Portfolio multidisciplinare: design, arte, musica, fotografia e sviluppo web.",
+  "content_hero": "Gestione dei task gamificata con XP, livelli, badge, sfide a tempo, premi e classifiche in tempo reale.",
+  "defuser": "Assistente per l'esperto di Keep Talking and Nobody Explodes: risolve i moduli seguendo il manuale in italiano.",
+  "dnd": "Crea, gestisci e porta in sessione i personaggi di Dungeons & Dragons con le regole 2024.",
+  "grest_oppeano": "Web app del centro estivo parrocchiale: iscrizioni, gite, programma settimanale, annunci e registro presenze.",
+  "hub": "Questa pagina: tutti i miei progetti, aggiornati in automatico da GitHub.",
+  "linkshelf": "Salva e organizza i link in raccolte, con anteprime automatiche per YouTube e altri siti.",
+  "nerdshelf": "Libreria personale per libri, manga e manuali di gioco di ruolo, con un'estetica dark da vero nerd.",
+  "old_portfolio": "La versione precedente del mio portfolio, conservata come archivio dei primi progetti.",
+  "partyorganizer": "La dispensa condivisa della festa: chi porta cosa, cosa sta finendo, quanto si è speso e come pareggiare i conti.",
+  "primaclean": "Gestione dei turni del personale di una catena di lavanderie: planner settimanale, ferie e scambi turno.",
+  "prima_landing": "Landing page di Prima Clean, lavanderia e lavasecco.",
+  "revolutionminds": "La mappa dei negozi second hand di Verona e provincia, per una moda più sostenibile e consapevole.",
+  "projectworkrevolutionminds": "Prima versione del progetto Revolution Minds, realizzata come project work all'ITS.",
+  "scp": "Archivio moderno e consultabile della SCP Foundation: dossier, classi d'oggetto, serie e preferiti.",
+  "sonicvisual_studio": "Editor di visualizer musicali audio-reattivi nel browser, con testi animati, effetti sul beat ed export video fino a 4K.",
+  "wishlists": "Wishlist condivise in tempo reale per scambiarsi idee regalo e prenotare i regali senza spoiler.",
+  "stampella-releases": "Installer e aggiornamenti di Pistakio per Windows: scarica l'ultima versione e leggi le novità.",
+  "secretsanta": "Organizza il Babbo Natale Segreto con amici, famiglia o colleghi: niente account né app, solo link.",
+  "gessynth-": "Sintetizzatore di accordi controllato dai gesti delle mani tramite webcam, con tastiera virtuale e brani famosi.",
+  "dede_os": "Portfolio in stile sistema operativo, con finestre, dock e un terminale da esplorare.",
+  "miachiesa": "Web app dell'Unità Pastorale di Oppeano e Ca' degli Oppi: avvisi, orari delle Messe, letture, eventi e iscrizioni.",
+  "cifrarium": "Un numero al giorno da 0 a 1.000.000: badge, rarità, classifiche e allenamento a tiri illimitati.",
+  "backrooms": "Un archivio degli spazi liminali e dei livelli delle Backrooms.",
+  "officemanager": "Gestione dell'inventario hardware con codici a barre, richieste di assistenza e ruoli utente.",
+  "famtree": "Albero genealogico interattivo: esplora generazioni, legami e storie della famiglia.",
+  "artwall-3d-studio": "Progetta la tua stanza in 3D, posiziona mobili, porte e finestre e trova la disposizione perfetta per i quadri.",
+  "rpg_game": "Prototipo di gioco di ruolo realizzato con GameMaker Studio 2.",
+  "platformergame": "Gioco platform 2D realizzato con GameMaker Studio 2.",
+  "my_first_game": "Space Rocks, il mio primo gioco: uno sparatutto spaziale in GameMaker Studio 2.",
+  "asteroids_gamemaker_studio_2": "Space shooter in stile Asteroids realizzato con GameMaker Studio 2.",
+  "encoder_decoder_aes": "Script Python per cifrare e decifrare file con AES, con generazione della chiave.",
+  "parking-sensor-arduino": "Sensore di parcheggio con Arduino: misura la distanza e avvisa quando ci si avvicina.",
+  "godotscripts": "Raccolta di script per Godot, come il movimento in 4 direzioni per giochi 2D.",
+  "knightrun": "Knight Run, un piccolo gioco realizzato con Godot.",
+};
 // ==========================
 
-const grid = document.getElementById("grid");
-const summary = document.getElementById("summary");
-const q = document.getElementById("q");
-const onlyLive = document.getElementById("onlyLive");
-const showForks = document.getElementById("showForks");
+const CACHE_KEY = "hub:repos:v1";
+const CACHE_TTL = 10 * 60 * 1000; // 10 minuti: evita il limite di 60 richieste/ora dell'API GitHub
 
-let repos = [];   // { ...datiGitHub, status: "checking" | "live" | "off" | "broken" }
+const $ = s => document.querySelector(s);
+const grid = $("#grid"), summary = $("#summary"), q = $("#q"), showForks = $("#showForks");
+let repos = [];      // { ...datiGitHub, status: "checking" | "live" | "off" | "broken" }
+let filter = "live"; // "all" | "live" | "code"
+let visibleList = [];
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const norm = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const key = r => r.name.toLowerCase();
+const siteUrl = r => `${SITE_URL}/${encodeURIComponent(r.name)}/`;
+const displayName = r => NAMES[key(r)] || r.name.replace(/[-_]+/g, " ").trim().replace(/^\w/, c => c.toUpperCase());
+const description = r => r.description || DESCRIPTIONS[key(r)] || "";
+const hue = r => { let h = 0; for (const c of r.name) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
+const initials = r => {
+  const words = displayName(r).replace(/[^\p{L}\p{N} ]/gu, " ").split(/\s+/).filter(Boolean);
+  return (words.length > 1 ? words[0][0] + words[1][0] : (words[0] || "?").slice(0, 2)).toUpperCase();
+};
 
 async function fetchAllRepos() {
+  try {
+    const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+    if (cached && Date.now() - cached.t < CACHE_TTL) return cached.data;
+  } catch {}
+
   const all = [];
-  for (let page = 1; ; page++) {
-    const res = await fetch(
-      `https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&page=${page}&sort=pushed`,
-      { headers: { Accept: "application/vnd.github+json" }, cache: "no-store" }
-    );
-    if (!res.ok) {
-      if (res.status === 404) throw new Error(
-        `L'utente GitHub "${GITHUB_USER}" non esiste: controlla GITHUB_USER in cima allo script.`);
-      throw new Error(res.status === 403 || res.status === 429
-        ? "Limite di richieste all'API GitHub raggiunto, riprova tra qualche minuto."
-        : `Errore dall'API GitHub (${res.status}).`);
+  try {
+    for (let page = 1; ; page++) {
+      const res = await fetch(
+        `https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&page=${page}&sort=pushed`,
+        { headers: { Accept: "application/vnd.github+json" }, cache: "no-store" }
+      );
+      if (!res.ok) {
+        if (res.status === 404) throw new Error(
+          `L'utente GitHub "${GITHUB_USER}" non esiste: controlla GITHUB_USER in cima allo script.`);
+        throw new Error(res.status === 403 || res.status === 429
+          ? "Limite di richieste all'API GitHub raggiunto, riprova tra qualche minuto."
+          : `Errore dall'API GitHub (${res.status}).`);
+      }
+      const batch = await res.json();
+      all.push(...batch);
+      if (batch.length < 100) break;
     }
-    const batch = await res.json();
-    all.push(...batch);
-    if (batch.length < 100) break;
+  } catch (e) {
+    // Se l'API non risponde, usa l'ultimo elenco salvato anche se vecchio.
+    const stale = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+    if (stale) return stale.data;
+    throw e;
   }
-  return all.filter(r => !EXCLUDE.includes(r.name.toLowerCase()));
+
+  const data = all
+    .filter(r => !EXCLUDE.includes(r.name.toLowerCase()))
+    .map(({ name, description, html_url, language, pushed_at, fork, archived, has_pages }) =>
+      ({ name, description, html_url, language, pushed_at, fork, archived, has_pages }));
+  try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), data })); } catch {}
+  return data;
 }
 
 // Controlla se dennisbottari.it/<repo>/ risponde.
-// Usa l'URL completo, così funziona sia online sia in locale
-// (GitHub Pages invia l'header CORS Access-Control-Allow-Origin: *).
 // Ritorna true / false, oppure null se la richiesta è stata bloccata (rete o CORS).
 async function isLive(name) {
   const url = `${SITE_URL}/${encodeURIComponent(name)}/`;
@@ -126,60 +490,78 @@ async function isLive(name) {
   }
 }
 
-function card(r) {
-  const labels = {
-    checking: "Verifica…",
-    live: "Online",
-    off: "Nessun sito",
-    broken: "Pages attivo, non risponde"
-  };
-  const siteUrl = `${SITE_URL}/${encodeURIComponent(r.name)}/`;
-  const updated = new Date(r.pushed_at).toLocaleDateString("it-IT",
-    { day: "numeric", month: "short", year: "numeric" });
+const LABELS = { checking: "Verifica…", live: "Online", off: "Solo codice", broken: "Non risponde" };
+const ICON_EYE = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>`;
+const ICON_GH = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>`;
+
+function card(r, i) {
+  const live = r.status === "live";
+  const updated = new Date(r.pushed_at).toLocaleDateString("it-IT", { day: "numeric", month: "short", year: "numeric" });
+  const desc = description(r);
+  const bodyTag = live ? `a class="body" href="${siteUrl(r)}" data-open="${esc(r.name)}"` : `div class="body"`;
   return `
-    <article class="card">
-      <div class="top">
-        <span class="name">${esc(r.name)}</span>
-        <span class="badge ${r.status}">${labels[r.status]}</span>
-      </div>
-      <p class="desc">${esc(r.description) || "<em>Nessuna descrizione</em>"}</p>
-      <div class="meta">
-        ${r.language ? `<span>${esc(r.language)}</span>` : ""}
-        <span>Aggiornato ${updated}</span>
-        ${r.fork ? `<span class="tag">fork</span>` : ""}
-        ${r.archived ? `<span class="tag">archiviato</span>` : ""}
-      </div>
-      <div class="links">
-        ${r.status === "live" ? `<a href="${siteUrl}">Apri sito →</a>` : ""}
-        <a href="${esc(r.html_url)}" target="_blank" rel="noopener">Codice su GitHub</a>
+    <article class="card ${r.status}" style="--h:${hue(r)};--i:${Math.min(i, 15)}">
+      <${bodyTag}>
+        <div class="icon" aria-hidden="true">${esc(initials(r))}</div>
+        <div class="info">
+          <div class="title-row">
+            <span class="name">${esc(displayName(r))}</span>
+            <span class="badge ${r.status}">${LABELS[r.status]}</span>
+          </div>
+          <div class="slug">${live ? esc(siteUrl(r).replace(/^https?:\/\//, "").replace(/\/$/, "")) : esc(r.name)}</div>
+          <p class="desc">${esc(desc) || "<em>Nessuna descrizione</em>"}</p>
+        </div>
+      </${live ? "a" : "div"}>
+      <div class="foot">
+        <div class="meta">
+          ${r.language ? `<span class="lang">${esc(r.language)}</span>` : ""}
+          <span>${updated}</span>
+          ${r.fork ? `<span class="tag">fork</span>` : ""}
+          ${r.archived ? `<span class="tag">archiviato</span>` : ""}
+        </div>
+        <div class="actions">
+          ${live ? `<button class="btn-ghost" type="button" data-preview="${esc(r.name)}" aria-label="Anteprima di ${esc(displayName(r))}">${ICON_EYE}<span>Anteprima</span></button>` : ""}
+          <a class="btn-ghost" href="${esc(r.html_url)}" target="_blank" rel="noopener" aria-label="Codice di ${esc(displayName(r))} su GitHub">${ICON_GH}</a>
+        </div>
       </div>
     </article>`;
 }
 
 function render() {
-  const term = q.value.trim().toLowerCase();
-  const list = repos.filter(r =>
-    (showForks.checked || !r.fork) &&
-    (!onlyLive.checked || r.status === "live") &&
-    (!term || r.name.toLowerCase().includes(term) ||
-      (r.description || "").toLowerCase().includes(term))
+  const term = norm(q.value.trim());
+  const base = repos.filter(r => showForks.getAttribute("aria-pressed") === "true" || !r.fork);
+  const counts = {
+    all: base.length,
+    live: base.filter(r => r.status === "live").length,
+    code: base.filter(r => r.status === "off").length,
+  };
+  for (const k in counts) $(`#n-${k}`).textContent = counts[k];
+
+  const list = base.filter(r =>
+    (filter === "all" || (filter === "live" ? r.status === "live" || r.status === "checking" : r.status === "off")) &&
+    (!term || norm(`${r.name} ${displayName(r)} ${description(r)} ${r.language || ""}`).includes(term))
   );
   // Prima quelli online, poi per ultimo aggiornamento
   const order = { live: 0, broken: 1, checking: 2, off: 3 };
-  list.sort((a, b) => order[a.status] - order[b.status] ||
-    new Date(b.pushed_at) - new Date(a.pushed_at));
+  list.sort((a, b) => order[a.status] - order[b.status] || new Date(b.pushed_at) - new Date(a.pushed_at));
+  visibleList = list;
 
   grid.innerHTML = list.length ? list.map(card).join("")
-    : `<p class="error" style="color:var(--muted)">Nessun progetto da mostrare.</p>`;
+    : `<div class="empty"><p>Nessun progetto da mostrare.</p><button type="button" id="reset">Azzera i filtri</button></div>`;
 
-  const visible = repos.filter(r => showForks.checked || !r.fork);
-  const live = visible.filter(r => r.status === "live").length;
-  const pending = visible.some(r => r.status === "checking");
-  summary.textContent = `${visible.length} repository · ${live} online` +
-    (pending ? " · verifica in corso…" : "");
+  const pending = base.some(r => r.status === "checking");
+  summary.innerHTML = `<b>${counts.all}</b> progetti · <b>${counts.live}</b> online` + (pending ? " · verifica in corso…" : "");
 }
 
+let renderQueued = false;
+const scheduleRender = () => {
+  if (renderQueued) return;
+  renderQueued = true;
+  requestAnimationFrame(() => { renderQueued = false; render(); });
+};
+
 async function init() {
+  grid.innerHTML = Array.from({ length: 6 }, () => `<div class="skeleton"></div>`).join("");
   try {
     repos = (await fetchAllRepos()).map(r => ({ ...r, status: "checking" }));
   } catch (e) {
@@ -196,11 +578,175 @@ async function init() {
     } else {
       r.status = ok ? "live" : (r.has_pages ? "broken" : "off");
     }
-    render();
+    scheduleRender();
   }));
 }
 
-[q, onlyLive, showForks].forEach(el => el.addEventListener("input", render));
+// ===== Filtri e ricerca =====
+document.querySelectorAll("[data-filter]").forEach(b => b.addEventListener("click", () => {
+  filter = b.dataset.filter;
+  document.querySelectorAll("[data-filter]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  render();
+}));
+showForks.addEventListener("click", () => {
+  showForks.setAttribute("aria-pressed", showForks.getAttribute("aria-pressed") !== "true");
+  render();
+});
+q.addEventListener("input", render);
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && !sheet.classList.contains("open") && document.activeElement !== q) {
+    e.preventDefault(); q.focus();
+  }
+});
+
+grid.addEventListener("click", e => {
+  if (e.target.closest("#reset")) {
+    q.value = ""; filter = "all";
+    document.querySelectorAll("[data-filter]").forEach(x => x.setAttribute("aria-pressed", x.dataset.filter === "all"));
+    return render();
+  }
+  const pv = e.target.closest("[data-preview]");
+  if (pv) return openPreview(pv.dataset.preview);
+  const open = e.target.closest("[data-open]");
+  if (open && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+    // Stessa finestra: evita che le web app su iOS rimbalzino in Safari.
+    e.preventDefault();
+    window.location.href = open.href;
+  }
+});
+
+// ===== Anteprima =====
+const sheet = $("#sheet"), panel = $("#panel"), stage = $("#stage");
+let current = null;
+let device = window.matchMedia("(min-width: 1024px)").matches ? "desktop" : "mobile";
+const DEVICE_WIDTH = { mobile: 390, desktop: 1280 };
+let loadTimer, lastFocus;
+
+function liveList() {
+  const l = visibleList.filter(r => r.status === "live");
+  return l.length ? l : repos.filter(r => r.status === "live");
+}
+
+function openPreview(name) {
+  const r = repos.find(x => x.name === name);
+  if (!r) return;
+  current = r;
+  panel.style.setProperty("--h", hue(r));
+  $("#pv-icon").textContent = initials(r);
+  $("#pv-name").textContent = displayName(r);
+  $("#pv-url").textContent = siteUrl(r).replace(/^https?:\/\//, "").replace(/\/$/, "");
+  $("#pv-desc").textContent = description(r) || "Nessuna descrizione.";
+  $("#pv-github").href = r.html_url;
+  for (const id of ["#pv-open-d", "#pv-open-m"]) {
+    const a = $(id);
+    a.href = siteUrl(r);
+    a.textContent = `Apri ${displayName(r)} ↗`;
+  }
+  if (!sheet.classList.contains("open")) {
+    sheet.classList.add("open");
+    document.body.classList.add("locked");
+    panel.style.transform = "";
+    lastFocus = document.activeElement;
+    panel.focus({ preventScroll: true });
+  }
+  buildFrame();
+}
+
+function closePreview() {
+  sheet.classList.remove("open");
+  document.body.classList.remove("locked");
+  stage.innerHTML = "";
+  clearTimeout(loadTimer);
+  current = null;
+  if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+}
+
+function step(dir) {
+  const l = liveList();
+  if (!current || !l.length) return;
+  const i = l.findIndex(r => r.name === current.name);
+  openPreview(l[(i + dir + l.length) % l.length].name);
+}
+
+function buildFrame() {
+  clearTimeout(loadTimer);
+  document.querySelectorAll("[data-device]").forEach(b => b.setAttribute("aria-pressed", b.dataset.device === device));
+  const url = siteUrl(current);
+  stage.innerHTML = `
+    <div class="frame ${device}">
+      ${device === "desktop" ? `<div class="chrome"><i></i><i></i><i></i><span>${esc(url)}</span></div>` : ""}
+      <iframe title="Anteprima di ${esc(displayName(current))}" src="${esc(url)}" loading="eager"></iframe>
+      <div class="loading"><div class="spinner"></div><span>Caricamento anteprima…</span></div>
+    </div>`;
+  const frame = stage.querySelector(".frame"), iframe = stage.querySelector("iframe"), loading = stage.querySelector(".loading");
+  iframe.addEventListener("load", () => {
+    loading.classList.add("hidden");
+    // Alcuni siti si prendono il focus: lo riportiamo sul pannello così Esc e le frecce funzionano.
+    if (document.activeElement === iframe) panel.focus({ preventScroll: true });
+    try { iframe.contentWindow.addEventListener("keydown", onSheetKey); } catch {} // solo stesso dominio
+  });
+  loadTimer = setTimeout(() => {
+    if (loading.classList.contains("hidden")) return;
+    loading.insertAdjacentHTML("beforeend",
+      `<small>Ci sta mettendo un po'. Puoi riprovare o aprire direttamente il sito.</small><button type="button">Riprova</button>`);
+    loading.querySelector("button").onclick = buildFrame;
+  }, 8000);
+  fitFrame(frame, iframe);
+}
+
+function fitFrame(frame = stage.querySelector(".frame"), iframe = stage.querySelector("iframe")) {
+  if (!frame || !iframe) return;
+  const cs = getComputedStyle(stage);
+  const w = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const h = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  const dw = DEVICE_WIDTH[device];
+  const scale = Math.min(1, w / dw);
+  const chrome = device === "desktop" ? 28 : 0;
+  frame.style.width = `${dw * scale}px`;
+  frame.style.height = `${h}px`;
+  iframe.style.width = `${dw}px`;
+  iframe.style.height = `${(h - chrome) / scale}px`;
+  iframe.style.transform = `scale(${scale})`;
+}
+new ResizeObserver(() => sheet.classList.contains("open") && fitFrame()).observe(stage);
+
+sheet.addEventListener("click", e => {
+  if (e.target.closest("[data-close]")) return closePreview();
+  if (e.target.closest("[data-prev]")) return step(-1);
+  if (e.target.closest("[data-next]")) return step(1);
+  const d = e.target.closest("[data-device]");
+  if (d && d.dataset.device !== device) { device = d.dataset.device; buildFrame(); }
+  const open = e.target.closest(".btn-open");
+  if (open && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); window.location.href = open.href; }
+});
+function onSheetKey(e) {
+  if (!sheet.classList.contains("open")) return;
+  if (e.key === "Escape") closePreview();
+  else if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.isContentEditable) return;
+  else if (e.key === "ArrowLeft") step(-1);
+  else if (e.key === "ArrowRight") step(1);
+}
+document.addEventListener("keydown", onSheetKey);
+
+// Trascina giù la maniglia per chiudere (mobile)
+(() => {
+  const handle = $("#handle");
+  let startY = null, dy = 0;
+  handle.addEventListener("pointerdown", e => { startY = e.clientY; dy = 0; handle.setPointerCapture(e.pointerId); panel.style.transition = "none"; });
+  handle.addEventListener("pointermove", e => {
+    if (startY === null) return;
+    dy = Math.max(0, e.clientY - startY);
+    panel.style.transform = `translateY(${dy}px)`;
+  });
+  const end = () => {
+    if (startY === null) return;
+    startY = null; panel.style.transition = "";
+    if (dy > 120) closePreview(); else panel.style.transform = "";
+  };
+  handle.addEventListener("pointerup", end);
+  handle.addEventListener("pointercancel", end);
+})();
+
 init();
 </script>
 </body>
